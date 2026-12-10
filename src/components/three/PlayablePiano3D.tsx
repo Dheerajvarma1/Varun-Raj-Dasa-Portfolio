@@ -128,7 +128,7 @@ export function PlayablePiano3D({
   return (
     <div className={className}>
       <Canvas
-        shadows
+        shadows="percentage"
         dpr={[1, 2]}
         camera={{ position: [0, 2.3, 2.75], fov: 38 }}
         gl={{ antialias: true, alpha: true }}

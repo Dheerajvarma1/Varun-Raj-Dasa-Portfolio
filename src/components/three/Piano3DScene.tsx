@@ -95,7 +95,7 @@ export function Piano3DScene({ className = 'h-72 w-full', autoRotate = true }: P
         }
       >
         <Canvas
-          shadows
+          shadows="percentage"
           dpr={[1, 2]}
           camera={{ position: [2.4, 1.85, 2.7], fov: 38 }}
           gl={{ antialias: true, alpha: true }}

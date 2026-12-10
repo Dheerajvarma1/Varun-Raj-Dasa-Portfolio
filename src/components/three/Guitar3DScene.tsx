@@ -256,7 +256,7 @@ export function Guitar3DScene({
   return (
     <div className={className}>
       <Canvas
-        shadows
+        shadows="percentage"
         dpr={[1, 2]}
         camera={{ position: [0.35, 0.25, 4.4], fov: 40 }}
         gl={{ antialias: true, alpha: true }}
