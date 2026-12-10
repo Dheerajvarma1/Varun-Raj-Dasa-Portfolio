@@ -42,14 +42,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { PageTransition } from '@/components/motion/MotionPrimitives'
 import {
   GUITAR_STRINGS,
-  Guitar3DScene,
-  type GuitarStringDef,
-} from '@/components/three/Guitar3DScene'
-import {
   PIANO_KEYS,
-  PlayablePiano3D,
+  type GuitarStringDef,
   type PianoKeyDef,
-} from '@/components/three/PlayablePiano3D'
+} from '@/data/instruments'
+import { Guitar3DScene } from '@/components/three/Guitar3DScene'
+import { PlayablePiano3D } from '@/components/three/PlayablePiano3D'
 import { PROFILE } from '@/data/portfolio'
 import { playGuitarString, playPianoNote } from '@/lib/audioSynth'
 import { cn } from '@/lib/utils'

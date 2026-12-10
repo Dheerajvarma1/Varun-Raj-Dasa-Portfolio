@@ -2,23 +2,8 @@ import { useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Center, ContactShadows, OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
+import { GUITAR_STRINGS, type GuitarStringDef } from '@/data/instruments'
 import { playGuitarString } from '@/lib/audioSynth'
-
-export interface GuitarStringDef {
-  index: number
-  name: string
-  freq: number
-  thickness: number
-}
-
-export const GUITAR_STRINGS: GuitarStringDef[] = [
-  { index: 0, name: 'E2', freq: 82.41, thickness: 0.011 },
-  { index: 1, name: 'A2', freq: 110.0, thickness: 0.0095 },
-  { index: 2, name: 'D3', freq: 146.83, thickness: 0.0085 },
-  { index: 3, name: 'G3', freq: 196.0, thickness: 0.0075 },
-  { index: 4, name: 'B3', freq: 246.94, thickness: 0.0065 },
-  { index: 5, name: 'E4', freq: 329.63, thickness: 0.0055 },
-]
 
 function createGuitarBodyShape() {
   const s = new THREE.Shape()

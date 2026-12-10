@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
@@ -39,10 +39,15 @@ import {
 } from '@/components/motion/MotionPrimitives'
 import {
   GUITAR_STRINGS,
-  Guitar3DScene,
   type GuitarStringDef,
-} from '@/components/three/Guitar3DScene'
-import { Piano3DScene } from '@/components/three/Piano3DScene'
+} from '@/data/instruments'
+
+const Guitar3DScene = lazy(() =>
+  import('@/components/three/Guitar3DScene').then((m) => ({ default: m.Guitar3DScene }))
+)
+const Piano3DScene = lazy(() =>
+  import('@/components/three/Piano3DScene').then((m) => ({ default: m.Piano3DScene }))
+)
 import {
   CAPABILITIES,
   CERTIFICATIONS,
@@ -312,11 +317,19 @@ export function HomePage() {
               </CardHeader>
               <CardContent className="pt-4">
                 <div className="bg-dot-matrix relative overflow-hidden rounded-xl border border-border/80 bg-background/95">
-                  <Guitar3DScene
-                    pluckedTimestamps={pluckedTimestamps}
-                    onPluckString={handlePluck}
-                    className="h-72 w-full sm:h-80"
-                  />
+                  <Suspense
+                    fallback={
+                      <div className="flex h-72 w-full items-center justify-center font-mono text-xs text-muted-foreground sm:h-80">
+                        Loading 3D Guitar...
+                      </div>
+                    }
+                  >
+                    <Guitar3DScene
+                      pluckedTimestamps={pluckedTimestamps}
+                      onPluckString={handlePluck}
+                      className="h-72 w-full sm:h-80"
+                    />
+                  </Suspense>
                   <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-1.5 rounded-full border border-border/80 bg-background/85 px-2.5 py-1 font-mono text-[10px] text-muted-foreground backdrop-blur-xs">
                     <Volume2 className="size-3 text-foreground" />
                     <span>{lastNote}</span>
@@ -345,7 +358,15 @@ export function HomePage() {
               </CardHeader>
               <CardContent className="pt-4">
                 <div className="bg-dot-matrix relative overflow-hidden rounded-xl border border-border/80 bg-background/95">
-                  <Piano3DScene className="h-72 w-full sm:h-80" />
+                  <Suspense
+                    fallback={
+                      <div className="flex h-72 w-full items-center justify-center font-mono text-xs text-muted-foreground sm:h-80">
+                        Loading 3D Grand Piano...
+                      </div>
+                    }
+                  >
+                    <Piano3DScene className="h-72 w-full sm:h-80" />
+                  </Suspense>
                   <div className="pointer-events-none absolute top-3 left-3 rounded-full border border-border/80 bg-background/85 px-2.5 py-1 font-mono text-[10px] text-muted-foreground backdrop-blur-xs">
                     Drag to inspect 360°
                   </div>
